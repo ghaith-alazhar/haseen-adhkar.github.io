@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حَصِين — أذكار المسلم</title>
+<meta name="description" content="أذكار حصن المسلم بنصها الحرفي وتخريجها كما في الكتاب، بأوقاتها وتذكيراتها">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12876A">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#12876A; --emerald-dark:#0B5C47; --gold:#C9A227; --ivory:#F7F3EA;
+    --bg:#F7F3EA; --card:#FFFFFF; --ink:#1E2A26; --ink-soft:#5A6B64; --line:#E3DCC8;
+    --source:#8A6D1F;
+  }
+  html[data-theme="dark"]{
+    --bg:#0E1A16; --card:#16241F; --ink:#EDF3EF; --ink-soft:#9DB4AA; --line:#2A3D35; --source:#D9B64A;
+  }
+  html[data-font="1"]{ --dhikr-size:1.22rem; }
+  html[data-font="2"]{ --dhikr-size:1.42rem; }
+  html[data-font="3"]{ --dhikr-size:1.66rem; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Cairo',system-ui,sans-serif; }
+  header{ position:sticky; top:0; z-index:10; background:linear-gradient(135deg,var(--emerald),var(--emerald-dark)); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+  header .brand{ display:flex; align-items:center; gap:10px; }
+  header img{ width:40px; height:40px; border-radius:10px; }
+  header h1{ margin:0; font-family:'Amiri',serif; font-size:1.7rem; line-height:1; }
+  header small{ display:block; font-size:.72rem; opacity:.85; margin-top:3px; font-family:'Cairo',sans-serif; }
+  .icon-btn{ background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:10px; padding:8px 12px; font-family:inherit; font-weight:700; cursor:pointer; }
+  main{ max-width:860px; margin:0 auto; padding:16px 14px 90px; }
+  .screen{ display:none; } .screen.show{ display:block; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
+  .next-card{ background:linear-gradient(135deg,var(--emerald),var(--emerald-dark)); color:#fff; border:none; }
+  .next-card .n-label{ font-size:.85rem; opacity:.9; }
+  .next-card .n-name{ font-family:'Amiri',serif; font-size:1.6rem; font-weight:700; margin:4px 0; }
+  .next-card .n-time{ font-size:1.05rem; }
+  .next-card .n-count{ font-size:.9rem; opacity:.9; }
+  .times-line{ display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.98rem; }
+  .times-line:last-child{ border-bottom:none; }
+  .feat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .feat{ border-radius:16px; padding:18px 14px; color:#fff; cursor:pointer; border:none; text-align:right; font-family:inherit; width:100%; }
+  .feat.morning{ background:linear-gradient(135deg,#D9A441,#B8860B); }
+  .feat.evening{ background:linear-gradient(135deg,#0B5C47,#12876A); }
+  .feat .f-title{ font-family:'Amiri',serif; font-size:1.35rem; font-weight:700; display:block; }
+  .feat .f-time{ font-size:.82rem; opacity:.92; display:block; margin-top:5px; }
+  .search{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; font-size:1rem; margin-bottom:14px; }
+  .sec-head{ display:flex; align-items:center; gap:10px; margin:18px 0 10px; }
+  .sec-head h2{ margin:0; font-size:1.15rem; }
+  .sec-head .rule{ flex:1; height:2px; background:linear-gradient(90deg,var(--gold),transparent); border-radius:2px; }
+  .cat-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+  .cat-btn{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 14px; text-align:right; cursor:pointer; font-family:inherit; color:var(--ink); width:100%; }
+  .cat-btn .c-title{ font-weight:800; font-size:1.02rem; display:block; }
+  .cat-btn .c-meta{ color:var(--ink-soft); font-size:.8rem; display:block; margin-top:4px; }
+  .cat-btn .c-time{ color:var(--emerald); font-size:.8rem; display:block; margin-top:2px; font-weight:700; }
+  html[data-theme="dark"] .cat-btn .c-time{ color:#3ECF9F; }
+  .crumb{ color:var(--ink-soft); font-size:.9rem; margin:0 0 6px; }
+  .page-title{ font-family:'Amiri',serif; font-size:1.8rem; margin:0 0 4px; }
+  .time-chip{ display:inline-block; background:rgba(201,162,39,.16); border:1px solid var(--gold); color:var(--ink); border-radius:999px; padding:4px 12px; font-size:.88rem; font-weight:700; margin:6px 0 12px; }
+  .progress-wrap{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
+  .progress-bar{ height:10px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:8px; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--emerald),var(--gold)); width:0%; transition:width .3s; }
+  .dhikr-card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 16px; margin-bottom:12px; }
+  .dhikr-card.done{ opacity:.6; border-color:var(--emerald); }
+  .dhikr-text{ font-family:'Amiri',serif; font-size:var(--dhikr-size); line-height:2.1; margin:0 0 10px; white-space:pre-wrap; }
+  .dhikr-virtue{ color:var(--emerald-dark); background:rgba(18,135,106,.08); border-radius:10px; padding:8px 12px; font-size:.92rem; margin:0 0 10px; }
+  html[data-theme="dark"] .dhikr-virtue{ color:#3ECF9F; }
+  .dhikr-source{ color:var(--source); font-size:.86rem; border-top:1px dashed var(--line); padding-top:8px; margin:0 0 12px; }
+  .counter-row{ display:flex; align-items:center; gap:12px; }
+  .counter-btn{ flex:1; background:linear-gradient(135deg,var(--emerald),var(--emerald-dark)); color:#fff; border:none; border-radius:14px; padding:14px; font-family:inherit; font-size:1.05rem; font-weight:800; cursor:pointer; }
+  .counter-btn:disabled{ background:var(--line); color:var(--ink-soft); cursor:default; }
+  .counter-num{ font-size:1.5rem; font-weight:800; min-width:64px; text-align:center; }
+  .btn{ border-radius:12px; padding:11px 16px; font-family:inherit; font-weight:800; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .btn-gold{ background:var(--gold); border-color:var(--gold); color:#231900; }
+  .btn-emerald{ background:var(--emerald); border-color:var(--emerald); color:#fff; }
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line); }
+  .row:last-child{ border-bottom:none; }
+  .switch{ position:relative; width:52px; height:30px; flex:none; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .track{ position:absolute; inset:0; background:var(--line); border-radius:99px; transition:.2s; }
+  .track:before{ content:''; position:absolute; width:24px; height:24px; border-radius:50%; background:#fff; top:3px; inset-inline-start:3px; transition:.2s; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  .switch input:checked + .track{ background:var(--emerald); }
+  .switch input:checked + .track:before{ transform:translateX(-22px); }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 14px; font-family:inherit; font-weight:700; cursor:pointer; }
+  .chip.sel{ background:var(--emerald); color:#fff; border-color:var(--emerald); }
+  .tasbih-circle{ width:230px; height:230px; border-radius:50%; margin:14px auto; background:radial-gradient(circle at 35% 30%, #17A37E, var(--emerald-dark)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; border:6px solid var(--gold); cursor:pointer; user-select:none; -webkit-user-select:none; }
+  .tasbih-circle .t-num{ font-size:3.4rem; font-weight:800; line-height:1; }
+  .tasbih-circle .t-dhikr{ font-family:'Amiri',serif; font-size:1.25rem; margin-top:8px; padding:0 18px; text-align:center; }
+  .hint{ color:var(--ink-soft); font-size:.86rem; line-height:1.9; }
+  footer{ text-align:center; color:var(--ink-soft); font-size:.85rem; padding:10px 16px 26px; line-height:2; }
+  nav.bottom{ position:fixed; bottom:0; right:0; left:0; background:var(--card); border-top:1px solid var(--line); display:flex; z-index:10; }
+  nav.bottom button{ flex:1; background:none; border:none; padding:11px 4px; font-family:inherit; font-weight:800; color:var(--ink-soft); cursor:pointer; font-size:.92rem; }
+  nav.bottom button.active{ color:var(--emerald); }
+  input[type="time"]{ padding:9px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/logo.png" alt="حَصِين" style="background:#FCF4EE">
+    <div>
+      <h1>حَصِين</h1>
+      <small>أذكار حصن المسلم — بنصّها وتخريجها</small>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="go('settings')">الإعدادات</button>
+</header>
+
+<main>
+  <!-- ===== الرئيسية ===== -->
+  <section class="screen show" id="screen-home">
+    <div class="card next-card" id="next-card">
+      <div class="n-label">التَّالِي</div>
+      <div class="n-name" id="next-name">—</div>
+      <div class="n-time" id="next-time">—</div>
+      <div class="n-count" id="next-count"></div>
+    </div>
+
+    <div class="card">
+      <div class="times-line"><span>أذكار الصباح — بعد الفجر</span><b id="t-morning">—</b></div>
+      <div class="times-line"><span>أذكار المساء — بعد العصر</span><b id="t-evening">—</b></div>
+      <div class="times-line"><span>أذكار النوم — وقتك المختار</span><b id="t-sleep">—</b></div>
+      <p class="hint" id="loc-line">المواقيت محسوبة بطريقة أم القرى — الموقع الافتراضي: الرياض.</p>
+    </div>
+
+    <div class="feat-grid">
+      <button class="feat morning" onclick="openCategory('morning')">
+        <span class="f-title">أذكار الصباح</span>
+        <span class="f-time">وقتها: من طلوع الفجر إلى طلوع الشمس</span>
+      </button>
+      <button class="feat evening" onclick="openCategory('evening')">
+        <span class="f-title">أذكار المساء</span>
+        <span class="f-time">وقتها: من بعد العصر إلى غروب الشمس</span>
+      </button>
+    </div>
+
+    <button class="btn btn-gold" style="width:100%;margin-bottom:14px" onclick="go('tasbih')">السُّبحة الإلكترونية — عدّاد التسبيح</button>
+
+    <input class="search" id="search" type="search" placeholder="ابحث في الأقسام والأذكار..." oninput="renderHome(this.value)">
+    <div class="sec-head"><h2>فهرس الأقسام — بترتيب الكتاب</h2><span class="rule"></span></div>
+    <div class="cat-grid" id="cat-grid"></div>
+
+    <div class="card" style="text-align:center;margin-top:18px">
+      <img src="assets/logo.png" alt="شعار حَصِين" style="width:150px;max-width:55%;border-radius:14px">
+      <h3 style="font-family:'Amiri',serif;font-size:1.5rem;margin:8px 0 4px">حَصِين</h3>
+      <p class="hint" style="margin:0">أذكار كتاب «حصن المسلم» للشيخ سعيد بن علي القحطاني — بنصّها الحرفي وتخريجها كما ورد في الكتاب، مرتّبة بترتيب أبوابه، مع وقت كل ذكر وتذكيرات بأوقاتها.</p>
+    </div>
+  </section>
+
+  <!-- ===== قسم ===== -->
+  <section class="screen" id="screen-category">
+    <p class="crumb"><a href="#" onclick="go('home');return false;" style="color:inherit">الرئيسية</a> ← <span id="cat-crumb">قسم</span></p>
+    <h2 class="page-title" id="cat-title">—</h2>
+    <div><span class="time-chip" id="cat-time"></span></div>
+    <div class="progress-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b id="cat-progress-label">—</b>
+        <button class="btn" onclick="resetCategory()">إعادة من الأول</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="cat-progress-fill"></div></div>
+    </div>
+    <div id="cat-cards"></div>
+  </section>
+
+  <!-- ===== السبحة ===== -->
+  <section class="screen" id="screen-tasbih">
+    <p class="crumb"><a href="#" onclick="go('home');return false;" style="color:inherit">الرئيسية</a> ← <span>السبحة</span></p>
+    <h2 class="page-title">السُّبحة الإلكترونية</h2>
+    <div class="card" style="text-align:center">
+      <div class="chips" id="tasbih-presets" style="justify-content:center"></div>
+      <div class="tasbih-circle" id="tasbih-circle" onclick="tasbihTap()">
+        <div class="t-num" id="tasbih-num">٠</div>
+        <div class="t-dhikr" id="tasbih-dhikr">سُبْحَانَ اللَّهِ</div>
+      </div>
+      <div class="chips" id="tasbih-targets" style="justify-content:center"></div>
+      <p class="hint" id="tasbih-status"></p>
+      <button class="btn" onclick="tasbihReset()">تصفير العدّاد</button>
+    </div>
+  </section>
+
+  <!-- ===== الإعدادات ===== -->
+  <section class="screen" id="screen-settings">
+    <p class="crumb"><a href="#" onclick="go('home');return false;" style="color:inherit">الرئيسية</a> ← <span>الإعدادات</span></p>
+    <h2 class="page-title">الإعدادات</h2>
+
+    <div class="card">
+      <h3 style="margin-top:0">المظهر وحجم الخط</h3>
+      <div class="row"><span>الوضع الليلي</span>
+        <label class="switch"><input type="checkbox" id="set-dark" onchange="setDark(this.checked)"><span class="track"></span></label></div>
+      <div class="row"><span>حجم خط الأذكار</span>
+        <span class="chips">
+          <button class="chip" data-font-btn="1" onclick="setFont(1)">صغير</button>
+          <button class="chip" data-font-btn="2" onclick="setFont(2)">متوسط</button>
+          <button class="chip" data-font-btn="3" onclick="setFont(3)">كبير</button>
+        </span></div>
+      <div class="row"><span>موقعي لحساب المواقيت</span>
+        <button class="btn" onclick="useMyLocation()">استخدم موقعي</button></div>
+      <p class="hint" id="loc-status">الموقع الحالي: الرياض (افتراضي). المواقيت بطريقة أم القرى.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">التذكيرات</h3>
+      <div class="row"><span>تذكير أذكار الصباح <small class="hint">(بعد الفجر بـ١٠ دقائق)</small></span>
+        <label class="switch"><input type="checkbox" id="rem-morning" onchange="setReminder('morning', this.checked)"><span class="track"></span></label></div>
+      <div class="row"><span>تذكير أذكار المساء <small class="hint">(بعد العصر بـ١٠ دقائق)</small></span>
+        <label class="switch"><input type="checkbox" id="rem-evening" onchange="setReminder('evening', this.checked)"><span class="track"></span></label></div>
+      <div class="row"><span>تذكير أذكار بعد الصلاة <small class="hint">(بعد كل صلاة)</small></span>
+        <label class="switch"><input type="checkbox" id="rem-salah" onchange="setReminder('salah', this.checked)"><span class="track"></span></label></div>
+      <div class="row"><span>تذكير أذكار النوم</span>
+        <span style="display:flex;gap:8px;align-items:center">
+          <input type="time" id="rem-sleep-time" value="22:30" onchange="setSleepTime(this.value)">
+          <label class="switch"><input type="checkbox" id="rem-sleep" onchange="setReminder('sleep', this.checked)"><span class="track"></span></label>
+        </span></div>
+      <p class="hint">التذكيرات أدقّ ما تكون والبرنامج مثبَّت على جهازك والإشعارات مسموح بها؛ وقد يقيّد نظام الجهاز وصول الإشعارات إذا أُغلق البرنامج تمامًا لمدة طويلة.</p>
+      <p class="hint" id="notif-status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  النصوص موثقة من كتاب حصن المسلم مع تخريج كل ذكر كما ورد فيه<br>
+  التغيير للشكل فقط بتاعنا ولمستنا — أما المتن والتخريج فنصّ الكتاب حرفيًا
+</footer>
+
+<nav class="bottom">
+  <button data-nav="home" class="active" onclick="go('home')">الرئيسية</button>
+  <button data-nav="tasbih" onclick="go('tasbih')">السبحة</button>
+  <button data-nav="settings" onclick="go('settings')">الإعدادات</button>
+</nav>
+
+<script>
+/* ================= أدوات ================= */
+function $(id){ return document.getElementById(id); }
+function toAr(s){ return String(s).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function escT(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+
+/* ================= حاسبة المواقيت — أم القرى ================= */
+function dtr(d){ return d * Math.PI / 180; }
+function rtd(r){ return r * 180 / Math.PI; }
+function fixAngle(a){ a = a % 360; return a < 0 ? a + 360 : a; }
+function fixHour(a){ a = a % 24; return a < 0 ? a + 24 : a; }
+function julianDay(y, m, d){ if (m <= 2){ y -= 1; m += 12; } var A = Math.floor(y/100), B = 2 - A + Math.floor(A/4); return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + d + B - 1524.5; }
+function computePrayerTimes(date, lat, lng, tz){
+  var jd = julianDay(date.getFullYear(), date.getMonth()+1, date.getDate()) - lng/(15*24);
+  var D = jd - 2451545.0;
+  var g = fixAngle(357.529 + 0.98560028 * D);
+  var q = fixAngle(280.459 + 0.98564736 * D);
+  var L = fixAngle(q + 1.915*Math.sin(dtr(g)) + 0.020*Math.sin(dtr(2*g)));
+  var e = 23.439 - 0.00000036 * D;
+  var RA = fixHour(rtd(Math.atan2(Math.cos(dtr(e))*Math.sin(dtr(L)), Math.cos(dtr(L)))) / 15);
+  var decl = rtd(Math.asin(Math.sin(dtr(e)) * Math.sin(dtr(L))));
+  var EqT = q/15 - RA;
+  var midDay = fixHour(12 - EqT + tz - lng/15);
+  function hourAngle(angleDeg, morning){
+    var cosH = (Math.sin(dtr(-angleDeg)) - Math.sin(dtr(lat))*Math.sin(dtr(decl))) / (Math.cos(dtr(lat))*Math.cos(dtr(decl)));
+    if (cosH < -1 || cosH > 1) return NaN;
+    var H = rtd(Math.acos(cosH)) / 15;
+    return morning ? midDay - H : midDay + H;
+  }
+  var fajr = hourAngle(18.5, true);
+  var sunrise = hourAngle(0.833, true);
+  var maghrib = hourAngle(0.833, false);
+  var asrAlt = rtd(Math.atan(1 / (1 + Math.tan(dtr(Math.abs(lat - decl))))));
+  var cosHa = (Math.sin(dtr(asrAlt)) - Math.sin(dtr(lat))*Math.sin(dtr(decl))) / (Math.cos(dtr(lat))*Math.cos(dtr(decl)));
+  var asr = midDay + rtd(Math.acos(cosHa)) / 15;
+  var isha = maghrib + 1.5;
+  function hm(t){ if (isNaN(t)) return null; t = fixHour(t); var totalMin = Math.round(t * 60); var h = Math.floor(totalMin / 60) % 24, m = totalMin % 60; return { h:h, m:m, dec:t, str:(h<10?'0':'')+h+':'+(m<10?'0':'')+m }; }
+  return { fajr:hm(fajr), sunrise:hm(sunrise), dhuhr:hm(midDay), asr:hm(asr), maghrib:hm(maghrib), isha:hm(isha) };
+}
+
+/* ================= الحالة ================= */
+var DATA = (typeof window !== 'undefined' && window.HASEEN_DATA) ? window.HASEEN_DATA : null;
+var SETTINGS_KEY = 'haseen-settings-v1';
+var PROGRESS_KEY = 'haseen-progress-v1';
+var settings = { font:2, dark:false, lat:24.7136, lng:46.6753, locName:'الرياض', reminders:{ morning:false, evening:false, salah:false, sleep:false, sleepTime:'22:30' } };
+try { var s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s) settings = Object.assign(settings, s); } catch(e){}
+var progress = { date: todayKey(), done:{} };
+try { var p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null'); if (p && p.date === todayKey()) progress = p; } catch(e){}
+var CUR_CAT = null;
+var prayerCache = {};
+
+function saveSettings(){ try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch(e){} }
+function saveProgress(){ try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch(e){} }
+function catById(id){ if (!DATA) return null; for (var i=0;i<DATA.categories.length;i++) if (DATA.categories[i].id === id) return DATA.categories[i]; return null; }
+function remaining(catId, idx){
+  var c = catById(catId); if (!c) return 0;
+  var d = progress.done[catId];
+  if (d && typeof d[idx] === 'number') return d[idx];
+  return c.entries[idx].count || 1;
+}
+function setRemaining(catId, idx, val){
+  if (!progress.done[catId]) progress.done[catId] = {};
+  progress.done[catId][idx] = val; saveProgress();
+}
+function catDoneCount(cat){
+  var done = 0;
+  for (var i=0;i<cat.entries.length;i++) if (remaining(cat.id, i) === 0) done++;
+  return done;
+}
+</script>
+
+<script>
+/* ================= التنقل والعرض ================= */
+var SCREENS = ['home','category','tasbih','settings'];
+function go(id){
+  SCREENS.forEach(function(sc){ var el = $('screen-' + sc); if (el) el.classList.toggle('show', sc === id); });
+  document.querySelectorAll('[data-nav]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === id); });
+  window.scrollTo({ top:0 });
+  return false;
+}
+function renderHome(filter){
+  var grid = $('cat-grid'); if (!grid || !DATA) return;
+  var q = (filter || '').trim();
+  var html = '';
+  DATA.categories.forEach(function(cat){
+    var hay = cat.title + ' ' + cat.entries.map(function(e){ return e.text; }).join(' ');
+    if (q && hay.indexOf(q) === -1) return;
+    var done = catDoneCount(cat);
+    html += '<button class="cat-btn" onclick="openCategory(\'' + cat.id + '\')">'
+      + '<span class="c-title">' + escT(cat.title) + '</span>'
+      + '<span class="c-meta">' + toAr(cat.entries.length) + ' أذكار' + (done ? ' — خلصت منها ' + toAr(done) : '') + '</span>'
+      + (cat.time ? '<span class="c-time">وقتها: ' + escT(cat.time) + '</span>' : '')
+      + '</button>';
+  });
+  grid.innerHTML = html || '<p class="hint">لا توجد نتائج مطابقة.</p>';
+}
+function openCategory(id){
+  var cat = catById(id); if (!cat) return;
+  CUR_CAT = id;
+  try { history.replaceState(null, '', '#category/' + id); } catch(e){}
+  renderCategory();
+  go('category');
+}
+function renderCategory(){
+  var cat = catById(CUR_CAT); if (!cat) return;
+  $('cat-crumb').textContent = cat.title;
+  $('cat-title').textContent = cat.title;
+  $('cat-time').textContent = cat.time ? ('وقت الذكر: ' + cat.time) : '';
+  $('cat-time').style.display = cat.time ? '' : 'none';
+  var html = '';
+  cat.entries.forEach(function(e, idx){
+    var rem = remaining(cat.id, idx);
+    var total = e.count || 1;
+    html += '<div class="dhikr-card' + (rem === 0 ? ' done' : '') + '" id="dc-' + idx + '">'
+      + '<p class="dhikr-text">' + escT(e.text) + '</p>'
+      + (e.virtue ? '<p class="dhikr-virtue">' + escT(e.virtue) + '</p>' : '')
+      + (e.source ? '<p class="dhikr-source">' + escT(e.source) + '</p>' : '')
+      + '<div class="counter-row">'
+      + '<button class="counter-btn" id="cb-' + idx + '" onclick="tapDhikr(' + idx + ')"' + (rem === 0 ? ' disabled' : '') + '>' + (rem === 0 ? 'تم بحمد الله' : (total > 1 ? 'اضغط للعدّ' : 'اضغط عند قولها')) + '</button>'
+      + (total > 1 ? '<span class="counter-num" id="cn-' + idx + '">' + toAr(rem) + '</span>' : '')
+      + '</div></div>';
+  });
+  $('cat-cards').innerHTML = html;
+  updateProgressHeader();
+}
+function updateProgressHeader(){
+  var cat = catById(CUR_CAT); if (!cat) return;
+  var done = catDoneCount(cat), total = cat.entries.length;
+  $('cat-progress-label').textContent = 'خلصت ' + toAr(done) + ' من ' + toAr(total);
+  $('cat-progress-fill').style.width = (total ? Math.round(done/total*100) : 0) + '%';
+}
+function tapDhikr(idx){
+  var cat = catById(CUR_CAT); if (!cat) return;
+  var rem = remaining(CUR_CAT, idx);
+  if (rem <= 0) return;
+  rem -= 1; setRemaining(CUR_CAT, idx, rem);
+  var num = $('cn-' + idx); if (num) num.textContent = toAr(rem);
+  if (rem === 0){
+    var card = $('dc-' + idx); if (card) card.classList.add('done');
+    var btn = $('cb-' + idx); if (btn){ btn.disabled = true; btn.textContent = 'تم بحمد الله'; }
+    if (navigator.vibrate) navigator.vibrate(60);
+  }
+  updateProgressHeader();
+}
+function resetCategory(){
+  if (!CUR_CAT) return;
+  delete progress.done[CUR_CAT]; saveProgress(); renderCategory();
+}
+
+/* ================= السبحة ================= */
+var TASBIH_PRESETS = ['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ','لَا إِلَهَ إِلَّا اللَّهُ','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','أَسْتَغْفِرُ اللَّهَ','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ'];
+var TASBIH_TARGETS = [33, 100, 500, 1000];
+var tasbih = { dhikr: TASBIH_PRESETS[0], target: 100, count: 0 };
+function renderTasbih(){
+  $('tasbih-presets').innerHTML = TASBIH_PRESETS.map(function(d){
+    return '<button class="chip' + (d === tasbih.dhikr ? ' sel' : '') + '" onclick="tasbihSetDhikr(\'' + d + '\')">' + escT(d) + '</button>';
+  }).join('');
+  $('tasbih-targets').innerHTML = TASBIH_TARGETS.map(function(t){
+    return '<button class="chip' + (t === tasbih.target ? ' sel' : '') + '" onclick="tasbihSetTarget(' + t + ')">الهدف ' + toAr(t) + '</button>';
+  }).join('');
+  $('tasbih-num').textContent = toAr(tasbih.count);
+  $('tasbih-dhikr').textContent = tasbih.dhikr;
+  $('tasbih-status').textContent = 'الهدف: ' + toAr(tasbih.target) + ' — المتبقي: ' + toAr(Math.max(0, tasbih.target - tasbih.count));
+}
+function tasbihSetDhikr(d){ tasbih.dhikr = d; tasbih.count = 0; renderTasbih(); }
+function tasbihSetTarget(t){ tasbih.target = t; tasbih.count = 0; renderTasbih(); }
+function tasbihReset(){ tasbih.count = 0; renderTasbih(); }
+function tasbihTap(){
+  if (tasbih.count >= tasbih.target) return;
+  tasbih.count += 1;
+  if (tasbih.count === tasbih.target && navigator.vibrate) navigator.vibrate([80, 40, 80]);
+  renderTasbih();
+}
+
+/* ================= الإعدادات ================= */
+function applySettings(){
+  document.documentElement.setAttribute('data-theme', settings.dark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-font', String(settings.font));
+  var d = $('set-dark'); if (d) d.checked = !!settings.dark;
+  document.querySelectorAll('[data-font-btn]').forEach(function(b){ b.classList.toggle('sel', Number(b.getAttribute('data-font-btn')) === settings.font); });
+  var r = settings.reminders;
+  if ($('rem-morning')) $('rem-morning').checked = !!r.morning;
+  if ($('rem-evening')) $('rem-evening').checked = !!r.evening;
+  if ($('rem-salah')) $('rem-salah').checked = !!r.salah;
+  if ($('rem-sleep')) $('rem-sleep').checked = !!r.sleep;
+  if ($('rem-sleep-time')) $('rem-sleep-time').value = r.sleepTime || '22:30';
+}
+function setDark(v){ settings.dark = v; saveSettings(); applySettings(); }
+function setFont(n){ settings.font = n; saveSettings(); applySettings(); }
+function useMyLocation(){
+  if (!navigator.geolocation){ $('loc-status').textContent = 'المتصفح لا يدعم تحديد الموقع.'; return; }
+  navigator.geolocation.getCurrentPosition(function(pos){
+    settings.lat = pos.coords.latitude; settings.lng = pos.coords.longitude; settings.locName = 'موقعي الحالي';
+    saveSettings(); prayerCache = {}; refreshTimes();
+    $('loc-status').textContent = 'تم ضبط الموقع من جهازك. المواقيت بطريقة أم القرى.';
+    $('loc-line').textContent = 'المواقيت محسوبة بطريقة أم القرى — موقعي الحالي.';
+  }, function(){ $('loc-status').textContent = 'تعذر الوصول لموقعك — ما زلنا على الرياض.'; });
+}
+
+/* ================= أوقات اليوم والتالي ================= */
+function prayerToday(){
+  var key = todayKey();
+  if (!prayerCache[key]) prayerCache[key] = computePrayerTimes(new Date(), settings.lat, settings.lng, 3);
+  return prayerCache[key];
+}
+function atTime(base, plusMin){ var d = new Date(base); d.setMinutes(d.getMinutes() + plusMin); return d; }
+function dateAt(hm, dayOffset){
+  var now = new Date(); var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dayOffset || 0));
+  if (!hm) return d;
+  d.setHours(Math.floor(hm.dec), Math.round((hm.dec - Math.floor(hm.dec)) * 60), 0, 0);
+  return d;
+}
+function sleepDate(dayOffset){
+  var parts = (settings.reminders.sleepTime || '22:30').split(':');
+  var now = new Date(); var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dayOffset || 0));
+  d.setHours(Number(parts[0]) || 22, Number(parts[1]) || 30, 0, 0);
+  return d;
+}
+function occasions(){
+  var p = prayerToday();
+  return [
+    { cat:'morning', name:'أذكار الصباح', when: dateAt(p.fajr, 0), label:'بعد الفجر' },
+    { cat:'evening', name:'أذكار المساء', when: dateAt(p.asr, 0), label:'بعد العصر' },
+    { cat:'sleep', name:'أذكار النوم', when: sleepDate(0), label:'وقتك المختار' }
+  ];
+}
+function nextOccasion(){
+  var now = new Date(); var list = occasions();
+  for (var i = 0; i < list.length; i++) if (list[i].when > now) return list[i];
+  var p2 = computePrayerTimes(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), settings.lat, settings.lng, 3);
+  return { cat:'morning', name:'أذكار الصباح', when: dateAt(p2.fajr, 1), label:'بعد الفجر غدًا' };
+}
+function fmtClock(d){ var h = d.getHours(), m = d.getMinutes(); return toAr((h<10?'0':'')+h+':'+(m<10?'0':'')+m); }
+function refreshTimes(){
+  var p = prayerToday();
+  if (p.fajr) $('t-morning').textContent = toAr(p.fajr.str);
+  if (p.asr) $('t-evening').textContent = toAr(p.asr.str);
+  $('t-sleep').textContent = toAr(settings.reminders.sleepTime || '22:30');
+  updateNext();
+}
+function updateNext(){
+  var n = nextOccasion(); if (!n) return;
+  $('next-name').textContent = n.name;
+  $('next-time').textContent = n.label + ' — ' + fmtClock(n.when);
+  var diff = n.when - new Date();
+  var mins = Math.max(0, Math.round(diff / 60000));
+  var h = Math.floor(mins / 60), m = mins % 60;
+  $('next-count').textContent = 'المتبقي: ' + (h ? toAr(h) + ' ساعة و' : '') + toAr(m) + ' دقيقة';
+  var card = $('next-card');
+  if (card){ card.style.cursor = 'pointer'; card.onclick = function(){ openCategory(n.cat); }; }
+}
+</script>
+
+<script>
+/* ================= التذكيرات بالإشعارات ================= */
+var reminderTimers = [];
+function setReminder(kind, on){
+  settings.reminders[kind] = on; saveSettings();
+  if (on) requestNotifPermission();
+  scheduleReminders();
+}
+function setSleepTime(v){ settings.reminders.sleepTime = v || '22:30'; saveSettings(); refreshTimes(); scheduleReminders(); }
+function requestNotifPermission(){
+  var st = $('notif-status');
+  if (!('Notification' in window)){ if (st) st.textContent = 'المتصفح لا يدعم الإشعارات.'; return; }
+  if (Notification.permission === 'default'){
+    Notification.requestPermission().then(function(){ updateNotifStatus(); });
+  }
+  updateNotifStatus();
+}
+function updateNotifStatus(){
+  var st = $('notif-status'); if (!st) return;
+  if (!('Notification' in window)){ st.textContent = ''; return; }
+  st.textContent = Notification.permission === 'granted' ? 'حالة الإشعارات: مسموح بها.' :
+    (Notification.permission === 'denied' ? 'حالة الإشعارات: محظورة من المتصفح — فعّلها من إعدادات المتصفح.' : 'حالة الإشعارات: لم تُفعّل بعد — فعّل أي تذكير وسيطلب البرنامج الإذن.');
+}
+function fireNotification(title, cat){
+  var opts = { body:'افتح البرنامج وابدأ أذكارك', icon:'assets/icon-192.png', badge:'assets/icon-192.png', data:{ cat:cat }, tag:'haseen-' + cat };
+  if (navigator.serviceWorker && navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(function(reg){
+      if (reg.showNotification) reg.showNotification(title, opts);
+      else if ('Notification' in window && Notification.permission === 'granted') new Notification(title, opts);
+    });
+  } else if ('Notification' in window && Notification.permission === 'granted'){
+    new Notification(title, opts);
+  }
+}
+function reminderPlan(){
+  var plan = []; var now = new Date(); var r = settings.reminders;
+  var p = prayerToday();
+  function add(when, title, cat){ if (when > now) plan.push({ when:when, title:title, cat:cat }); }
+  if (r.morning && p.fajr) add(atTime(dateAt(p.fajr, 0), 10), 'حان وقت أذكار الصباح', 'morning');
+  if (r.evening && p.asr) add(atTime(dateAt(p.asr, 0), 10), 'حان وقت أذكار المساء', 'evening');
+  if (r.sleep) add(sleepDate(0), 'حان وقت أذكار النوم', 'sleep');
+  if (r.salah){
+    ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){
+      if (p[k]) add(atTime(dateAt(p[k], 0), 5), 'أذكار بعد الصلاة', 'after-salam');
+    });
+  }
+  return plan;
+}
+function scheduleReminders(){
+  reminderTimers.forEach(function(t){ clearTimeout(t); });
+  reminderTimers = [];
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  reminderPlan().forEach(function(item){
+    var delay = item.when - new Date();
+    if (delay < 0 || delay > 26 * 3600 * 1000) return;
+    reminderTimers.push(setTimeout(function(){ fireNotification(item.title, item.cat); }, delay));
+  });
+  // Background sync where supported (best-effort; the setTimeout chain above is the baseline)
+  if (navigator.serviceWorker && navigator.serviceWorker.ready){
+    navigator.serviceWorker.ready.then(function(reg){
+      try {
+        if (reg.periodicSync) reg.periodicSync.register('haseen-reminders', { minInterval: 12 * 3600 * 1000 }).catch(function(){});
+        else if (reg.sync) reg.sync.register('haseen-reminders').catch(function(){});
+      } catch(e){}
+    });
+  }
+}
+
+/* ================= التهيئة والتوجيه ================= */
+function routeFromHash(){
+  var h = location.hash || '';
+  var m = h.match(/#category\/(.+)/);
+  if (m && catById(decodeURIComponent(m[1]))) { openCategory(decodeURIComponent(m[1])); return; }
+  if (h === '#tasbih') go('tasbih');
+  else if (h === '#settings') go('settings');
+}
+function init(){
+  applySettings();
+  renderHome('');
+  renderTasbih();
+  refreshTimes();
+  updateNotifStatus();
+  scheduleReminders();
+  routeFromHash();
+  setInterval(function(){ refreshTimes(); }, 30000);
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+}
+if (DATA){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  fetch('data.json').then(function(r){ return r.json(); }).then(function(j){
+    DATA = j;
+    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState !== 'loading') init();
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
